@@ -6,6 +6,12 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		FF7B584C2E74E7CB00D269F8 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = FF7B584B2E74E7CB00D269F8 /* Supabase */; };
+		FFE4C6F12E6EEE5700C67EE2 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = FFE4C6F02E6EEE5700C67EE2 /* GoogleSignIn */; };
+		FFE4C6F32E6EEE5700C67EE2 /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = FFE4C6F22E6EEE5700C67EE2 /* GoogleSignInSwift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		FFE4C6D32E6EECDF00C67EE2 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -29,9 +35,22 @@
 		FFE4C6DC2E6EECDF00C67EE2 /* AILearningSwiftUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AILearningSwiftUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		FFDA93982E71D1BC0030D852 /* Exceptions for "AILearningSwift" folder in "AILearningSwift" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = FFE4C6C42E6EECDD00C67EE2 /* AILearningSwift */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		FFE4C6C72E6EECDD00C67EE2 /* AILearningSwift */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				FFDA93982E71D1BC0030D852 /* Exceptions for "AILearningSwift" folder in "AILearningSwift" target */,
+			);
 			path = AILearningSwift;
 			sourceTree = "<group>";
 		};
@@ -52,6 +71,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FFE4C6F12E6EEE5700C67EE2 /* GoogleSignIn in Frameworks */,
+				FFE4C6F32E6EEE5700C67EE2 /* GoogleSignInSwift in Frameworks */,
+				FF7B584C2E74E7CB00D269F8 /* Supabase in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -72,12 +94,20 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		FF7B584A2E74E7CB00D269F8 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		FFE4C6BC2E6EECDC00C67EE2 = {
 			isa = PBXGroup;
 			children = (
 				FFE4C6C72E6EECDD00C67EE2 /* AILearningSwift */,
 				FFE4C6D52E6EECDF00C67EE2 /* AILearningSwiftTests */,
 				FFE4C6DF2E6EECDF00C67EE2 /* AILearningSwiftUITests */,
+				FF7B584A2E74E7CB00D269F8 /* Frameworks */,
 				FFE4C6C62E6EECDD00C67EE2 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -112,6 +142,9 @@
 			);
 			name = AILearningSwift;
 			packageProductDependencies = (
+				FFE4C6F02E6EEE5700C67EE2 /* GoogleSignIn */,
+				FFE4C6F22E6EEE5700C67EE2 /* GoogleSignInSwift */,
+				FF7B584B2E74E7CB00D269F8 /* Supabase */,
 			);
 			productName = AILearningSwift;
 			productReference = FFE4C6C52E6EECDD00C67EE2 /* AILearningSwift.app */;
@@ -195,6 +228,10 @@
 			);
 			mainGroup = FFE4C6BC2E6EECDC00C67EE2;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				FFE4C6EF2E6EEE5700C67EE2 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
+				FF7B58492E73B69A00D269F8 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = FFE4C6C62E6EECDD00C67EE2 /* Products */;
 			projectDirPath = "";
@@ -395,8 +432,10 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = BS88L4V3NZ;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AILearningSwift/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -422,8 +461,10 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = BS88L4V3NZ;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AILearningSwift/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -550,6 +591,43 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		FF7B58492E73B69A00D269F8 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase-community/supabase-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.5.1;
+			};
+		};
+		FFE4C6EF2E6EEE5700C67EE2 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		FF7B584B2E74E7CB00D269F8 /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FF7B58492E73B69A00D269F8 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
+		};
+		FFE4C6F02E6EEE5700C67EE2 /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FFE4C6EF2E6EEE5700C67EE2 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
+		};
+		FFE4C6F22E6EEE5700C67EE2 /* GoogleSignInSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FFE4C6EF2E6EEE5700C67EE2 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignInSwift;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = FFE4C6BD2E6EECDD00C67EE2 /* Project object */;
 }

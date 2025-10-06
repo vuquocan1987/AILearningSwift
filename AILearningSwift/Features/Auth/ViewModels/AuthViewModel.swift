@@ -1,80 +1,97 @@
 import Foundation
 import GoogleSignIn
 import UIKit
+import Supabase
+import CryptoKit
 
+func sha256Hex(_ s: String) -> String {
+  SHA256.hash(data: Data(s.utf8)).map { String(format: "%02x", $0) }.joined()
+}
+
+@MainActor
 final class AuthViewModel: ObservableObject {
-  @Published var user: GIDGoogleUser? = nil
-  @Published var isRestoring = false
-  @Published var errorMessage: String? = nil
-
-  // Your Web client ID from Google Cloud Console
-  private let webClientID = "YOUR_WEB_CLIENT_ID.apps.googleusercontent.com"
-
-  func restore() {
-    guard !isRestoring else { return }
-    isRestoring = true
-    GIDSignIn.sharedInstance.restorePreviousSignIn { [weak self] user, error in
-      DispatchQueue.main.async {
-        self?.isRestoring = false
-        if let error = error {
-          self?.errorMessage = error.localizedDescription
-          self?.user = nil
-          return
+    @Published var user: AppUser? = nil
+    @Published var isRestoring = false
+    @Published var errorMessage: String?
+    private var userService = UserService.shared
+    private var supabase: SupabaseClient
+    // Your Web client ID from Google Cloud Console
+    private let webClientID = "183873965472-sprarnq44vol81ae3regrsc07qi5qle2.apps.googleusercontent.com"
+    
+    public init(){
+        self.supabase = SupabaseManager.shared
+        Task { await supabase.auth.startAutoRefresh()}
+    }
+    func restore(email: String?, userName: String?) async {
+        guard !isRestoring else { return }
+        isRestoring = true
+        defer { isRestoring = false }
+        do {
+            let session = try await supabase.auth.session
+            let appUser = try await self.userService
+                .upsertUser(uuid: session.user.id, email: email, userName: userName)
+            self.user = appUser
         }
-        self?.user = user
-      }
-    }
-  }
-
-  func signIn() {
-    let config = GIDConfiguration(clientID: webClientID)
-    GIDSignIn.sharedInstance.configuration = config
-
-    guard let rootVC = Self.topViewController() else {
-      self.errorMessage = "Unable to find a presenting view controller."
-      return
-    }
-
-    GIDSignIn.sharedInstance.signIn(withPresenting: rootVC) { [weak self] result, error in
-      DispatchQueue.main.async {
-        if let error = error {
-          self?.errorMessage = error.localizedDescription
-          return
+        catch {
+            errorMessage = error.localizedDescription
         }
-        self?.user = result?.user
-        // If you need the ID token for your backend / Supabase:
-        // let idToken = result?.user.idToken?.tokenString
-      }
     }
-  }
 
-  func signOut() {
-    GIDSignIn.sharedInstance.signOut()
-    user = nil
-  }
+    @MainActor
+    func signIn() async {
+        GIDSignIn.sharedInstance.configuration = .init(clientID: webClientID)
+        guard
+            let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+            let root = scene.windows.first(where: { $0.isKeyWindow })?.rootViewController
+        else {
+            errorMessage = "No presenting controller"
+            return
+        }
+        do {
+            let nonce = UUID().uuidString
+            let hashedNonce = sha256Hex(nonce)
+            let result = try await GIDSignIn.sharedInstance.signIn( withPresenting: root, hint: nil,additionalScopes:nil, nonce: hashedNonce)
+            let user = try await result.user.refreshTokensIfNeeded()
+            await exchangeToken(user: user, nonce: nonce)
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+        
+    }
+    func exchangeToken(user:GIDGoogleUser, nonce: String?) async {
 
-  // MARK: - Helpers
-  private static func topViewController(
-    base: UIViewController? = UIApplication.shared.connectedScenes
-      .compactMap { $0 as? UIWindowScene }
-      .flatMap { $0.windows }
-      .first { $0.isKeyWindow }?.rootViewController
-  ) -> UIViewController? {
-    if let nav = base as? UINavigationController {
-      return topViewController(base: nav.visibleViewController)
-    }
-    if let tab = base as? UITabBarController, let selected = tab.selectedViewController {
-      return topViewController(base: selected)
-    }
-    if let presented = base?.presentedViewController {
-      return topViewController(base: presented)
-    }
-    return base
-  }
-}//
-//  AuthViewModel.swift
-//  AILearningSwift
-//
-//  Created by Vu Quoc An on 9.9.2025.
-//
+        guard let idToken = user.idToken?.tokenString else {
+            errorMessage = "No ID token"
+            return
+        }
+        let accessToken = user.accessToken.tokenString
+        do {
+        try await supabase.auth.signInWithIdToken(
+            credentials: OpenIDConnectCredentials(
+            provider: .google,
+            idToken: idToken,
+            accessToken: accessToken,
+            nonce: nonce)
+        )
+            guard let profile = user.profile else {
+                errorMessage = "No profile"
+                return
+            }
+            await self.restore(email: profile.email, userName: profile.name)
+        }
+        catch {
+            errorMessage = error.localizedDescription
+        }
 
+    }
+    
+    func signOut() async {
+        do {
+            try await supabase.auth.signOut()
+            self.user = nil
+        }
+        catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+}

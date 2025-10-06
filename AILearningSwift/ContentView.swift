@@ -1,24 +1,30 @@
-//
-//  ContentView.swift
-//  AILearningSwift
-//
-//  Created by Vu Quoc An on 8.9.2025.
-//
-
 import SwiftUI
+import GoogleSignIn
 
 struct ContentView: View {
-    var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
+  @EnvironmentObject var auth: AuthViewModel
+
+  var body: some View {
+    Group {
+      if auth.isRestoring {
+        ProgressView("Restoring session…")
+      } else if let user = auth.user {
+        HomeView(user: user)
+      } else {
+        SignInView()
+      }
     }
+    .padding()
+    // If you prefer, you can keep this in MyApp instead.
+    .onOpenURL { url in
+      _ = GIDSignIn.sharedInstance.handle(url)
+    }
+    .onAppear {
+        Task { await auth.restore(email:nil, userName:nil)}
+    }
+  }
 }
 
 #Preview {
-    ContentView()
+  ContentView().environmentObject(AuthViewModel())
 }

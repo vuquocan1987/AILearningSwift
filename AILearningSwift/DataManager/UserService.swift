@@ -9,8 +9,11 @@ import Supabase
 import Foundation
 
 final class UserService {
-    static var shared = UserService()
-    private init(){}
+    static var shared = UserService(supabase: SupabaseManager.shared)
+    private var supabase: SupabaseClient
+    private init(supabase: SupabaseClient){
+        self.supabase = supabase
+    }
 
     func fetchUsers(uuid:String) async throws -> AppUser {
         let user: AppUser = try await supabase
