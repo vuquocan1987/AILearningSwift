@@ -13,7 +13,7 @@ struct TopicsView: View {
     @State private var showingSyncIndicator = false
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             ZStack {
                 Group {
                     if viewModel.isLoading {
@@ -131,7 +131,7 @@ struct TopicRowView: View {
     var body: some View {
         if childTopics.isEmpty {
             // Leaf topic - navigate to questions
-            NavigationLink(destination: QuestionListView(topic: topic)) {
+            NavigationLink(destination: StudySessionView(topic: topic)) {
                 TopicContentView(topic: topic, isLeaf: true)
             }
         } else {
